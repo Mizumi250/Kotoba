@@ -4,7 +4,7 @@
 // ARKZEN GENERATED CONTROLLER — CommandController
 // Tatemono: express-test-2
 // DO NOT EDIT DIRECTLY. Edit the tatemono file instead.
-// Generated: 2026-11-07T08:55:03.775306Z
+// Generated: 2026-11-30T05:53:03.470458Z
 // ============================================================
 
 namespace App\Http\Controllers\Arkzen\ExpressTest2;
@@ -37,20 +37,15 @@ class CommandController extends Controller
     public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'command' => 'required|string',
+            'command' => 'required|string|in:cleanup',
             'triggered_by' => 'sometimes|string'
         ]);
 
-        $commandName = $validated['command'];
+        $commandName = str_replace('_', '-', $validated['command']);
         $triggeredBy = $validated['triggered_by'] ?? 'manual';
 
-        // Map command name to signature (extracted from tatemono)
-        $signatures = [
-            'cleanup-temp' => 'scheduler-test:cleanup-temp',
-            'generate-report' => 'scheduler-test:generate-report',
-            'ping-health' => 'scheduler-test:ping-health',
-            'sync-data' => 'scheduler-test:sync-data',
-        ];
+        $signatures = array (
+);
 
         $signature = $signatures[$commandName] ?? null;
         if (!$signature) {

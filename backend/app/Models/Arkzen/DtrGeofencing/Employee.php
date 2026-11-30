@@ -4,7 +4,7 @@
 // ARKZEN GENERATED MODEL — Employee
 // Tatemono: dtr-geofencing
 // DO NOT EDIT DIRECTLY. Edit the tatemono file instead.
-// Generated: 2026-11-07T08:55:02.061379Z
+// Generated: 2026-11-30T05:52:58.742450Z
 // ============================================================
 
 namespace App\Models\Arkzen\DtrGeofencing;

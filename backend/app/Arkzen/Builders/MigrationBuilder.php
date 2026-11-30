@@ -29,6 +29,7 @@ class MigrationBuilder
     private static array $typeMap = [
         'integer'    => 'integer',
         'bigInteger' => 'bigInteger',
+        'foreignId' => 'foreignId',
         'string'     => 'string',
         'text'       => 'text',
         'longText'   => 'longText',
@@ -83,7 +84,7 @@ class MigrationBuilder
 
         File::ensureDirectoryExists(database_path("migrations/arkzen/{$name}"));
 
-        $content = self::generateCreateMigration($className, $db, $tableName, $dbConn);
+        $content = self::generateCreateMigration($className, $db, $tableName, $dbConn, $name);
         File::put($filePath, $content);
         Log::info("[Arkzen Migration] ✓ Migration created: {$name}/{$fileName}");
 
@@ -103,9 +104,9 @@ class MigrationBuilder
     // GENERATE CREATE MIGRATION
     // ─────────────────────────────────────────────
 
-    private static function generateCreateMigration(string $className, array $db, string $tableName, string $dbConn): string
+    private static function generateCreateMigration(string $className, array $db, string $tableName, string $dbConn, string $slug): string
     {
-        $columns     = self::generateColumns($db['columns']);
+        $columns     = self::generateColumns($db['columns'], $slug);
         $indexes     = self::generateIndexes($db['indexes'] ?? []);
         $timestamps  = $db['timestamps']  ? "\n            \$table->timestamps();"  : '';
         $softDeletes = $db['softDeletes'] ? "\n            \$table->softDeletes();" : '';
@@ -146,12 +147,12 @@ return new class extends Migration
     // GENERATE COLUMNS
     // ─────────────────────────────────────────────
 
-    private static function generateColumns(array $columns): string
+    private static function generateColumns(array $columns, string $slug): string
     {
         $lines = [];
 
         foreach ($columns as $name => $config) {
-            $line = self::generateColumn($name, $config);
+            $line = self::generateColumn($name, $config, $slug);
             if ($line) {
                 $lines[] = "            {$line}";
             }
@@ -160,10 +161,13 @@ return new class extends Migration
         return implode("\n", $lines);
     }
 
-    private static function generateColumn(string $name, array $config): string
+    private static function generateColumn(string $name, array $config, string $slug): string
     {
         $type   = $config['type'] ?? 'string';
-        $method = self::$typeMap[$type] ?? 'string';
+        if (!array_key_exists($type, self::$typeMap)) {
+            throw new \InvalidArgumentException("[Arkzen Migration] Unsupported column type '{$type}' for '{$name}'.");
+        }
+        $method = self::$typeMap[$type];
 
         if (!empty($config['primary']) && !empty($config['autoIncrement'])) {
             return "\$table->id();";
@@ -174,10 +178,16 @@ return new class extends Migration
         }
 
         if (!empty($config['foreign'])) {
-            [$refTable, $refColumn] = explode('.', $config['foreign']);
-            $onDelete = $config['onDelete'] ?? 'cascade';
-            $nullable = !empty($config['nullable']) ? '->nullable()' : '';
-            return "\$table->foreignId('{$name}'){$nullable}->constrained('{$refTable}')->onDelete('{$onDelete}');";
+            // `foreign:` may be the bare declared table (employees.id) or the
+            // already prefixed physical name (queue_flow_queues.id). prefixedTable()
+            // is idempotent, so both resolve to the same physical table, matching
+            // the Express, FastAPI, Spring Boot and ASP.NET builders.
+            [$refTable, $refColumn] = array_pad(explode('.', (string) $config['foreign'], 2), 2, 'id');
+            $refColumn = $refColumn !== '' ? $refColumn : 'id';
+            $refTable  = ModelBuilder::prefixedTable($slug, $refTable);
+            $onDelete  = $config['onDelete'] ?? 'cascade';
+            $nullable  = !empty($config['nullable']) ? '->nullable()' : '';
+            return "\$table->foreignId('{$name}'){$nullable}->constrained('{$refTable}', '{$refColumn}')->onDelete('{$onDelete}');";
         }
 
         $call = "\$table->{$method}('{$name}'";
@@ -234,6 +244,25 @@ return new class extends Migration
     {
         $db = $module['database'];
 
+        $actualColumns = Schema::connection($dbConn)->getColumnListing($tableName);
+        $expectedColumns = array_keys($db['columns']);
+        if (!array_filter($db['columns'], fn($column) => !empty($column['primary']))) {
+            $expectedColumns[] = 'id';
+        }
+        if (($db['timestamps'] ?? true) !== false) {
+            $expectedColumns = array_merge($expectedColumns, ['created_at', 'updated_at']);
+        }
+        if (!empty($db['softDeletes'])) {
+            $expectedColumns[] = 'deleted_at';
+        }
+        $undeclaredColumns = array_values(array_diff($actualColumns, $expectedColumns));
+        if ($undeclaredColumns) {
+            Log::warning(
+                "[Arkzen Migration] Table '{$tableName}' has columns absent from the DSL; retaining them to avoid data loss: " .
+                implode(', ', $undeclaredColumns)
+            );
+        }
+
         $newColumns = [];
         foreach ($db['columns'] as $colName => $config) {
             if (!empty($config['primary'])) continue;
@@ -253,7 +282,7 @@ return new class extends Migration
 
         File::ensureDirectoryExists(database_path("migrations/arkzen/{$name}"));
 
-        $columns = self::generateColumns($newColumns);
+        $columns = self::generateColumns($newColumns, $name);
 
         $content = "<?php
 

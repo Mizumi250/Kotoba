@@ -5,7 +5,7 @@
 // Tatemono: broadcast-test
 // Channel: broadcast-test-presence (presence)
 // DO NOT EDIT DIRECTLY. Edit the tatemono file instead.
-// Generated: 2026-11-07T08:55:00.820976Z
+// Generated: 2026-11-30T05:52:55.563816Z
 // ============================================================
 
 namespace App\Events\Arkzen\BroadcastTest\Broadcast;

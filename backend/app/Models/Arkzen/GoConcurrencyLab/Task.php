@@ -4,7 +4,7 @@
 // ARKZEN GENERATED MODEL — Task
 // Tatemono: go-concurrency-lab
 // DO NOT EDIT DIRECTLY. Edit the tatemono file instead.
-// Generated: 2026-11-07T08:55:04.761789Z
+// Generated: 2026-11-30T05:53:07.539475Z
 // ============================================================
 
 namespace App\Models\Arkzen\GoConcurrencyLab;

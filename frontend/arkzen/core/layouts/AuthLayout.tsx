@@ -37,7 +37,7 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
   const pathname            = useArkzenPathname()
   const segments             = pathname.split('/').filter(Boolean)
   const tatemono = ''
-  const hydrated            = useAuthStoreHydrated('kotoba')
+  const hydrated            = useAuthStoreHydrated("kotoba")
   const [checking, setChecking] = useState(requireAuth)
   const checked = useRef(false)
 

@@ -4,7 +4,7 @@
 // ARKZEN GENERATED MODEL — Queue
 // Tatemono: queue-flow
 // DO NOT EDIT DIRECTLY. Edit the tatemono file instead.
-// Generated: 2026-11-07T08:55:12.467675Z
+// Generated: 2026-11-30T05:53:29.548820Z
 // ============================================================
 
 namespace App\Models\Arkzen\QueueFlow;
@@ -34,5 +34,8 @@ class Queue extends Model
         'avg_wait_minutes' => 'integer'
     ];
 
-
+    public function queues()
+    {
+        return $this->hasMany(\App\Models\Arkzen\QueueFlow\Ticket::class, 'queue_id');
+    }
 }

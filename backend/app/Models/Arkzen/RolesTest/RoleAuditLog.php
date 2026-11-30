@@ -4,7 +4,7 @@
 // ARKZEN GENERATED MODEL — RoleAuditLog
 // Tatemono: roles-test
 // DO NOT EDIT DIRECTLY. Edit the tatemono file instead.
-// Generated: 2026-11-07T08:55:12.745005Z
+// Generated: 2026-11-30T05:53:30.316882Z
 // ============================================================
 
 namespace App\Models\Arkzen\RolesTest;

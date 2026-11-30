@@ -4,7 +4,7 @@
 // ARKZEN GENERATED CONTROLLER — DispatchController
 // Tatemono: express-test-2
 // DO NOT EDIT DIRECTLY. Edit the tatemono file instead.
-// Generated: 2026-11-07T08:55:03.775798Z
+// Generated: 2026-11-30T05:53:03.479784Z
 // ============================================================
 
 namespace App\Http\Controllers\Arkzen\ExpressTest2;
@@ -23,17 +23,17 @@ class DispatchController extends Controller
         public function store(Request $request): JsonResponse
         {
             $validated = $request->validate([
-                'job' => 'required|string'
+            'job' => 'required|string|in:process-record,always-fails',
+            'data' => 'sometimes|array'
             ]);
     
-            $jobClass = match($validated['job']) {
-                'process-data' => \App\Jobs\Arkzen\JobTest\ProcessDataJob::class,
-                'heavy-computation' => \App\Jobs\Arkzen\JobTest\HeavyComputationJob::class,
-                'always-fails' => \App\Jobs\Arkzen\JobTest\AlwaysFailsJob::class,
-                default => throw new \Exception('Unknown job: ' . $validated['job']),
-            };
+            $jobClasses = array (
+);
+            $jobName = str_replace('_', '-', $validated['job']);
+            $jobClass = $jobClasses[$jobName] ?? null;
+            if (!$jobClass) return response()->json(['message' => 'Unknown job: ' . $jobName], 400);
     
-            dispatch(new $jobClass());
+            dispatch(new $jobClass($validated['data'] ?? []));
     
             return response()->json(['message' => 'Job dispatched'], 202);
         }

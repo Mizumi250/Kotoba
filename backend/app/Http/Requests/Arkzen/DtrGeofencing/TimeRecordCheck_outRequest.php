@@ -4,7 +4,7 @@
 // ARKZEN GENERATED REQUEST — TimeRecordCheck_outRequest
 // Tatemono: dtr-geofencing
 // DO NOT EDIT DIRECTLY. Edit the tatemono file instead.
-// Generated: 2026-11-07T08:55:02.063480Z
+// Generated: 2026-11-30T05:52:58.784123Z
 // ============================================================
 
 namespace App\Http\Requests\Arkzen\DtrGeofencing;

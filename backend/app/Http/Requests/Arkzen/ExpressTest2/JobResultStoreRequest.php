@@ -4,7 +4,7 @@
 // ARKZEN GENERATED REQUEST — JobResultStoreRequest
 // Tatemono: express-test-2
 // DO NOT EDIT DIRECTLY. Edit the tatemono file instead.
-// Generated: 2026-11-07T08:55:03.773032Z
+// Generated: 2026-11-30T05:53:03.385688Z
 // ============================================================
 
 namespace App\Http\Requests\Arkzen\ExpressTest2;
@@ -18,7 +18,7 @@ class JobResultStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'job' => 'required|string',
+            'job' => 'required|string|in:process-record,always-fails',
         ];
     }
 

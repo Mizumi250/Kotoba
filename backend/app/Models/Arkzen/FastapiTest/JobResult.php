@@ -4,7 +4,7 @@
 // ARKZEN GENERATED MODEL — JobResult
 // Tatemono: fastapi-test
 // DO NOT EDIT DIRECTLY. Edit the tatemono file instead.
-// Generated: 2026-11-07T08:55:04.254548Z
+// Generated: 2026-11-30T05:53:05.608633Z
 // ============================================================
 
 namespace App\Models\Arkzen\FastapiTest;

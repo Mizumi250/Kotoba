@@ -5,7 +5,7 @@
 // Tatemono: scheduler-test
 // Signature: scheduler-test:cleanup-temp
 // DO NOT EDIT DIRECTLY. Edit the tatemono file instead.
-// Generated: 2026-11-07T08:55:13.628828Z
+// Generated: 2026-11-30T05:53:32.387004Z
 // ============================================================
 
 namespace App\Console\Commands\Arkzen\SchedulerTest;

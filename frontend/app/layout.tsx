@@ -2,6 +2,7 @@
 // ARKZEN GENERATED LAYOUT — kotoba [Next.js]
 // Auto-generated from @arkzen:meta:web — do not edit directly.
 // ============================================================
+import '@/styles/globals.css'
 import type { Metadata } from 'next'
 import './styles/global.css'
 

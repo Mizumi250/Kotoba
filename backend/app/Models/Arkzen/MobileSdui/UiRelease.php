@@ -4,7 +4,7 @@
 // ARKZEN GENERATED MODEL — UiRelease
 // Tatemono: mobile-sdui
 // DO NOT EDIT DIRECTLY. Edit the tatemono file instead.
-// Generated: 2026-11-07T08:55:11.174235Z
+// Generated: 2026-11-30T05:53:20.942783Z
 // ============================================================
 
 namespace App\Models\Arkzen\MobileSdui;

@@ -4,7 +4,7 @@
 // ARKZEN GENERATED MODEL — Item
 // Tatemono: crud-test
 // DO NOT EDIT DIRECTLY. Edit the tatemono file instead.
-// Generated: 2026-11-07T08:55:01.334653Z
+// Generated: 2026-11-30T05:52:56.545261Z
 // ============================================================
 
 namespace App\Models\Arkzen\CrudTest;

@@ -4,7 +4,7 @@
 // ARKZEN GENERATED CONTROLLER — EventController
 // Tatemono: express-test-2
 // DO NOT EDIT DIRECTLY. Edit the tatemono file instead.
-// Generated: 2026-11-07T08:55:03.776279Z
+// Generated: 2026-11-30T05:53:03.481761Z
 // ============================================================
 
 namespace App\Http\Controllers\Arkzen\ExpressTest2;
@@ -23,16 +23,16 @@ class EventController extends Controller
         public function store(Request $request): JsonResponse
         {
             $validated = $request->validate([
-                'event' => 'required|string',
-                'payload' => 'sometimes|array'
+            'event' => 'required|string|in:record-created',
+            'payload' => 'sometimes|array'
             ]);
     
-            $eventClass = match($validated['event']) {
-                'user-signed-up' => \App\Events\Arkzen\EventsTest\UserSignedUp::class,
-                'order-placed' => \App\Events\Arkzen\EventsTest\OrderPlaced::class,
-                'data-exported' => \App\Events\Arkzen\EventsTest\DataExported::class,
-                default => throw new \Exception('Unknown event: ' . $validated['event']),
-            };
+            $eventClasses = array (
+  'record-created' => '\\App\\Events\\Arkzen\\ExpressTest2\\RecordCreated',
+);
+            $eventName = str_replace('_', '-', $validated['event']);
+            $eventClass = $eventClasses[$eventName] ?? null;
+            if (!$eventClass) return response()->json(['message' => 'Unknown event: ' . $eventName], 400);
     
             event(new $eventClass($validated['payload'] ?? []));
     

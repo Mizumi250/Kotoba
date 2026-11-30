@@ -4,7 +4,7 @@
 // ARKZEN GENERATED CONTROLLER — CommandRunController
 // Tatemono: scheduler-test
 // DO NOT EDIT DIRECTLY. Edit the tatemono file instead.
-// Generated: 2026-11-07T08:55:13.626728Z
+// Generated: 2026-11-30T05:53:32.319883Z
 // ============================================================
 
 namespace App\Http\Controllers\Arkzen\SchedulerTest;
@@ -41,16 +41,15 @@ class CommandRunController extends Controller
             'triggered_by' => 'sometimes|string'
         ]);
 
-        $commandName = $validated['command'];
+        $commandName = str_replace('_', '-', $validated['command']);
         $triggeredBy = $validated['triggered_by'] ?? 'manual';
 
-        // Map command name to signature (extracted from tatemono)
-        $signatures = [
-            'cleanup-temp' => 'scheduler-test:cleanup-temp',
-            'generate-report' => 'scheduler-test:generate-report',
-            'ping-health' => 'scheduler-test:ping-health',
-            'sync-data' => 'scheduler-test:sync-data',
-        ];
+        $signatures = array (
+  'cleanup-temp' => 'scheduler-test:cleanup-temp',
+  'generate-report' => 'scheduler-test:generate-report',
+  'ping-health' => 'scheduler-test:ping-health',
+  'sync-data' => 'scheduler-test:sync-data',
+);
 
         $signature = $signatures[$commandName] ?? null;
         if (!$signature) {

@@ -4,7 +4,7 @@
 // ARKZEN GENERATED REQUEST — UiReleaseStoreRequest
 // Tatemono: mobile-sdui
 // DO NOT EDIT DIRECTLY. Edit the tatemono file instead.
-// Generated: 2026-11-07T08:55:11.175253Z
+// Generated: 2026-11-30T05:53:20.947154Z
 // ============================================================
 
 namespace App\Http\Requests\Arkzen\MobileSdui;
