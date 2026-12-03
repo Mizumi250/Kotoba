@@ -3,7 +3,7 @@
 // ============================================================
 // ARKZEN GENERATED ROUTES — go-backend-test
 // DO NOT EDIT DIRECTLY. Edit the tatemono file instead.
-// Generated: 2026-11-30T05:53:07.061704Z
+// Generated: 2026-12-03T06:52:05.764891Z
 // Resources: Note
 // Custom controllers: 
 // ============================================================

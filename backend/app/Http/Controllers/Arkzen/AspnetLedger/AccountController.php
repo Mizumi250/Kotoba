@@ -4,7 +4,7 @@
 // ARKZEN GENERATED CONTROLLER — AccountController
 // Tatemono: aspnet-ledger
 // DO NOT EDIT DIRECTLY. Edit the tatemono file instead.
-// Generated: 2026-11-30T05:52:49.605109Z
+// Generated: 2026-12-03T06:51:52.515566Z
 // ============================================================
 
 namespace App\Http\Controllers\Arkzen\AspnetLedger;

@@ -4,7 +4,7 @@
 // ARKZEN GENERATED CONTROLLER — PostController
 // Tatemono: kotoba
 // DO NOT EDIT DIRECTLY. Edit the tatemono file instead.
-// Generated: 2026-11-30T05:54:22.851396Z
+// Generated: 2026-12-03T07:32:32.031688Z
 // ============================================================
 
 namespace App\Http\Controllers\Arkzen\Kotoba;

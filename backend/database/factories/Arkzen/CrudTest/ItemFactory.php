@@ -4,7 +4,7 @@
 // ARKZEN GENERATED FACTORY — ItemFactory
 // Tatemono: crud-test
 // DO NOT EDIT DIRECTLY. Edit the tatemono file instead.
-// Generated: 2026-11-30T05:52:56.548617Z
+// Generated: 2026-12-03T06:51:57.899259Z
 // ============================================================
 
 namespace Database\Factories\Arkzen\CrudTest;

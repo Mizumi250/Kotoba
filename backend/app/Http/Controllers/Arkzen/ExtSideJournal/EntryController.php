@@ -4,7 +4,7 @@
 // ARKZEN GENERATED CONTROLLER — EntryController
 // Tatemono: ext-side-journal
 // DO NOT EDIT DIRECTLY. Edit the tatemono file instead.
-// Generated: 2026-11-30T05:53:04.786139Z
+// Generated: 2026-12-03T06:52:03.827964Z
 // ============================================================
 
 namespace App\Http\Controllers\Arkzen\ExtSideJournal;

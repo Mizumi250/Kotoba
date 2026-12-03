@@ -19,7 +19,6 @@ node start.js
 ```bash
 cd backend
 composer install
-php artisan key:generate
 php artisan migrate
 php artisan db:seed   # if seeders exist
 ```
